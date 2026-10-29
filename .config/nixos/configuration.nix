@@ -219,6 +219,7 @@
     gcc
     gnumake
     unstable.bun
+    python314
     calc
     dnsutils
     inetutils
