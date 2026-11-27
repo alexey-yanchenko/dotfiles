@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./mime.nix
+      ./throne.nix
       #./pbr.nix
     ];
 
@@ -31,9 +32,12 @@
   # VPN tun mode
   services.resolved.enable = true;
   networking.firewall.checkReversePath = "loose";
+  # Throne из unstable; модуль из 25.11/26.05 заменён на ./throne.nix (ожидал Core вместо ThroneCore)
+  disabledModules = [ "programs/throne.nix" ];
   programs.throne = {
     enable = true;
     tunMode.enable = true;
+    package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.throne;
   };
 
   # Bootloader.
